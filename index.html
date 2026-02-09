@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Una pregunta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- FONDO -->
+<div class="background">
+  <div class="gradient"></div>
+  <canvas id="particles"></canvas>
+  <canvas id="hearts"></canvas>
+</div>
+
+<!-- EXPERIENCIA -->
+<main class="experience">
+
+  <section class="scene active" data-title="Hola."
+           data-text="No es casualidad que estés aquí."></section>
+
+  <section class="scene" data-title="Detente un momento"
+           data-text="Respira. Esto es para ti."></section>
+
+  <section class="scene" data-title="Entre millones de personas"
+           data-text="algunas historias simplemente se encuentran."></section>
+
+  <section class="scene" data-title="Y esta historia"
+           data-text="me llevó directamente hasta ti."></section>
+
+  <section class="scene" data-title="Porque hay momentos"
+           data-text="que merecen ser especiales."></section>
+
+  <!-- ESCENA FINAL -->
+  <section class="scene final" id="final">
+    <h1 id="final-title"></h1>
+    <p id="final-question"></p>
+
+    <div class="actions hidden" id="final-actions">
+      <button id="yes">Sí 💘</button>
+      <button id="no">No</button>
+    </div>
+  </section>
+
+</main>
+
+<audio id="music" src="music.mp3" loop></audio>
+<script src="app.js"></script>
+<div id="heart-fireworks"></div>
+</body>
+</html>

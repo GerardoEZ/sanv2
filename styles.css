@@ -1,0 +1,228 @@
+:root {
+  --pink1:#ff4d6d;
+  --pink2:#ff8fa3;
+  --pink3:#ffd6e0;
+  --white:#fff;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+}
+
+body {
+  height:100vh;
+  overflow:hidden;
+  color:var(--white);
+}
+
+/* FONDO */
+.background {
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+.gradient {
+  position:absolute;
+  inset:-40%;
+  background:
+    radial-gradient(circle at 20% 20%, var(--pink2), transparent 40%),
+    radial-gradient(circle at 80% 30%, var(--pink3), transparent 40%),
+    radial-gradient(circle at 50% 80%, var(--pink1), transparent 40%);
+  animation:bgMove 20s ease-in-out infinite alternate;
+}
+
+@keyframes bgMove {
+  from { transform:scale(1) translate(-5%,-5%); }
+  to   { transform:scale(1.2) translate(5%,5%); }
+}
+
+/* CONTENIDO */
+.experience {
+  position:relative;
+  z-index:2;
+  height:100vh;
+  max-width:480px;
+  margin:auto;
+  padding:3rem 2rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+/* ESCENAS */
+.scene {
+  position:absolute;
+  opacity:0;
+  transform:translateY(80px) scale(.9);
+  filter:blur(14px);
+  transition:
+    opacity 1.8s ease,
+    transform 1.8s cubic-bezier(.2,.8,.2,1),
+    filter 1.8s ease;
+}
+
+.scene.active {
+  opacity:1;
+  transform:translateY(0) scale(1);
+  filter:blur(0);
+}
+
+.scene h1 {
+  font-size:clamp(2.4rem,6vw,3rem);
+  margin-bottom:1.6rem;
+  letter-spacing:.04em;
+}
+
+.scene p {
+  font-size:clamp(1.15rem,4vw,1.35rem);
+  line-height:1.9;
+  opacity:.9;
+}
+
+/* FINAL */
+.scene.final h1 {
+  font-size:clamp(2.8rem,7vw,3.4rem);
+  margin-bottom:2.2rem;
+  letter-spacing:.06em;
+  animation:pulse 2.6s ease-in-out infinite;
+}
+
+.scene.final p {
+  font-size:clamp(1.6rem,5vw,1.9rem);
+  font-weight:600;
+  text-shadow:0 0 30px rgba(255,255,255,.5);
+}
+
+@keyframes pulse {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.05); }
+}
+
+/* BOTONES */
+.actions {
+  margin-top:3.5rem;
+  display:flex;
+  justify-content:center;
+  gap:1.8rem;
+}
+
+button {
+  padding:1.1rem 3rem;
+  border-radius:999px;
+  border:none;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+#yes {
+  background:white;
+  color:var(--pink1);
+  box-shadow:0 25px 60px rgba(255,255,255,.5);
+}
+
+#no {
+  background:transparent;
+  border:1px solid white;
+  color:white;
+}
+
+.hidden {
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity 1.2s ease, transform 1.2s ease;
+}
+
+.hidden.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* FINAL ANIMADO */
+.final-screen {
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:radial-gradient(circle at top,#ff8fa3,#ff4d6d);
+  color:white;
+  padding:2rem;
+  opacity:0;
+  transform:scale(1.1);
+  animation:finalReveal 1.6s ease forwards;
+}
+
+.final-screen h1 {
+  font-size:clamp(2.6rem,7vw,3.2rem);
+  margin-bottom:1.4rem;
+  animation:fadeUp 1.2s ease forwards;
+}
+
+.final-screen p {
+  font-size:1.3rem;
+  opacity:0;
+  animation:fadeUp 1.2s ease forwards;
+  animation-delay:.6s;
+}
+
+@keyframes finalReveal {
+  to {
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* CONTENEDOR DE FUEGOS */
+#heart-fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* CORAZONES */
+.heart {
+  position: absolute;
+  bottom: -40px;
+  font-size: 24px;
+  opacity: 0.9;
+  animation: rise 4s ease-out forwards;
+  filter: drop-shadow(0 0 6px rgba(255, 77, 109, 0.6));
+}
+
+/* ANIMACIÓN DE SUBIDA + EXPLOSIÓN */
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(0.6) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(-60vh) scale(1.2) rotate(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-80vh) scale(1.8) rotate(360deg);
+    opacity: 0;
+  }
+}
